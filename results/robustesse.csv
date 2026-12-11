@@ -1,0 +1,5 @@
+methode,couverture_faible,couverture_forte,baisse
+aleatoire,0.2100,0.1839,0.0261
+glouton,1.0000,0.6317,0.3683
+qlearning,1.0000,0.7678,0.2322
+glouton_oracle,1.0000,1.0000,0.0000

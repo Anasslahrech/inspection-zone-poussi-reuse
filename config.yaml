@@ -1,0 +1,52 @@
+# config.yaml — paramètres du projet (modifiables sans toucher au code)
+# Valeurs de départ issues du cahier des charges ; à ajuster avec l'énoncé de l'EFM.
+
+env:
+  grid_size: 10              # grille 10 x 10
+  obstacle_ratio: [0.10, 0.15]   # 10 à 15 % de cases bloquées
+  n_points: [5, 8]           # nombre de points d'inspection (tiré dans cette plage)
+  dust_ratio: [0.20, 0.30]   # 20 à 30 % de cases poussiéreuses
+  battery_max: 100           # batterie de départ
+  battery_levels_step: 20    # paliers de 20 unités pour l'observation
+  max_steps: 200             # limite de pas par épisode
+  move_cost: 1               # HYPOTHÈSE : coût batterie d'un déplacement
+  inspect_cost: 1            # HYPOTHÈSE : coût batterie d'une inspection
+  map_seed: 42               # carte fixe pendant l'entraînement et l'évaluation
+  start_pos: [0, 0]          # case de départ (ligne, colonne), toujours libre
+  terminate_on_collision: false   # le PDF est ambigu (F3 : la collision termine l'épisode ; objectif : "collisions par épisode"). false = la collision coûte -5 mais l'épisode continue
+
+dust:
+  train_range: [0.1, 0.6]    # dust_level tiré dans cette plage à l'entraînement
+  test_levels:               # valeurs jamais vues à l'entraînement
+    low: 0.05
+    medium: 0.75
+    high: 0.9
+  position_shift_prob_factor: 1.0   # P(position décalée d'une case) = factor * dust_level
+  inspect_fail_factor: 1.0          # P(inspection réussie) = 1 - factor * dust_level (en zone poussiéreuse)
+
+rewards:
+  point_inspected: 10
+  empty_inspect: -1
+  collision: -5
+  step: -0.1
+  enter_dust: -0.5
+  all_inspected: 20
+  battery_empty: -10
+
+qlearning:
+  alpha: 0.1
+  gamma: 0.99
+  epsilon_start: 1.0
+  epsilon_end: 0.05
+  n_episodes: 20000
+  seeds: [0, 1, 2]
+  epsilon_decay_fraction: 0.7   # epsilon décroît linéairement sur les 70 % premiers épisodes, puis reste à epsilon_end
+  shaping: 0.0                 # récompense de rapprochement (0 = désactivée, comme le cahier des charges)
+
+evaluation:
+  n_test_episodes: 100
+  test_noise_seed_offset: 10000   # graines de bruit jamais vues à l'entraînement
+
+paths:
+  models: models/
+  results: results/
